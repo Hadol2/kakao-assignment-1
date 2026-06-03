@@ -1,0 +1,396 @@
+/* ===== 기본 리셋 & 전역 ===== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', 'Apple SD Gothic Neo', sans-serif;
+  background: #f5f4f9;
+  color: #222;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 60px 16px;
+}
+
+/* ===== 레이아웃 컨테이너 ===== */
+.container {
+  width: 100%;
+  max-width: 520px;
+}
+
+/* ===== 앱 제목 ===== */
+.app-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #672be0;
+  margin-bottom: 28px;
+  letter-spacing: -0.5px;
+}
+
+/* ===== 주간 뷰 ===== */
+.week-nav {
+  background: #fff;
+  border: 1.5px solid #e0d6f7;
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+}
+
+.week-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.week-header-center {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.week-label {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #444;
+}
+
+/* 오늘로 이동 버튼 */
+.today-btn {
+  padding: 3px 10px;
+  border: 1.5px solid #672be0;
+  border-radius: 20px;
+  background: none;
+  color: #672be0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.today-btn:hover {
+  background: #672be0;
+  color: #fff;
+}
+
+.week-nav-btn {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  color: #672be0;
+  cursor: pointer;
+  padding: 0 4px;
+  line-height: 1;
+  transition: opacity 0.15s;
+}
+
+.week-nav-btn:hover {
+  opacity: 0.6;
+}
+
+.week-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+/* ===== 날짜 셀 ===== */
+.day-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 2px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.day-cell:hover {
+  background: #f0ebff;
+}
+
+.day-name {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #bbb;
+}
+
+/* 날짜 숫자는 원형 배경을 위해 고정 크기 */
+.day-number {
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #333;
+}
+
+.day-count {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #ccc;
+  min-height: 1em;
+}
+
+/* 토요일 - 파란색 */
+.day-cell.saturday .day-name {
+  color: #4a90e2;
+}
+
+/* 일요일 - 빨간색 */
+.day-cell.sunday .day-name {
+  color: #e03b3b;
+}
+
+/* 오늘: 요일명·숫자를 보라색으로, 숫자에 테두리 */
+.day-cell.today .day-name {
+  color: #672be0;
+}
+
+.day-cell.today .day-number {
+  color: #672be0;
+  border: 2px solid #672be0;
+}
+
+/* 선택된 날짜: 숫자 원 채우기 (today보다 뒤에 선언해 우선 적용) */
+.day-cell.selected .day-number {
+  background: #672be0;
+  color: #fff;
+  border: none;
+}
+
+.day-cell.selected .day-count {
+  color: #672be0;
+}
+
+/* 토/일이 선택됐을 때 요일명도 흰색으로 */
+.day-cell.saturday.selected .day-name,
+.day-cell.sunday.selected .day-name {
+  color: #672be0;
+}
+
+/* ===== 선택 날짜 레이블 ===== */
+.selected-date-label {
+  font-size: 0.82rem;
+  color: #999;
+  margin-bottom: 10px;
+  padding-left: 2px;
+}
+
+/* ===== 입력 영역 ===== */
+.input-area {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.todo-input {
+  flex: 1;
+  padding: 12px 16px;
+  border: 2px solid #e0d6f7;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s;
+  background: #fff;
+}
+
+.todo-input:focus {
+  border-color: #672be0;
+}
+
+.add-btn {
+  padding: 12px 20px;
+  background: #672be0;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+  white-space: nowrap;
+}
+
+.add-btn:hover {
+  background: #5522c0;
+}
+
+/* ===== 에러 메시지 ===== */
+.error-message {
+  font-size: 0.82rem;
+  color: #e03b3b;
+  margin-bottom: 4px;
+  padding-left: 4px;
+}
+
+.hidden {
+  display: none;
+}
+
+/* ===== 필터 탭 ===== */
+.filter-tabs {
+  display: flex;
+  gap: 6px;
+  margin-top: 20px;
+}
+
+.filter-tab {
+  padding: 7px 16px;
+  border: 1.5px solid #e0d6f7;
+  border-radius: 20px;
+  background: #fff;
+  color: #888;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.filter-tab:hover {
+  border-color: #672be0;
+  color: #672be0;
+}
+
+/* 선택된 탭 */
+.filter-tab.active {
+  background: #672be0;
+  border-color: #672be0;
+  color: #fff;
+}
+
+/* ===== Todo 목록 ===== */
+.todo-list {
+  list-style: none;
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ===== Todo 항목 ===== */
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #fff;
+  border: 1.5px solid #ede8fb;
+  border-radius: 10px;
+  padding: 12px 14px;
+  transition: box-shadow 0.15s;
+}
+
+.todo-item:hover {
+  box-shadow: 0 2px 10px rgba(103, 43, 224, 0.08);
+}
+
+/* 완료 상태 항목 */
+.todo-item.completed {
+  background: #faf9ff;
+  border-color: #e5e0f5;
+}
+
+/* ===== Todo 텍스트 ===== */
+.todo-text {
+  flex: 1;
+  font-size: 0.95rem;
+  word-break: break-all;
+  line-height: 1.4;
+}
+
+/* 완료 시 취소선 */
+.todo-item.completed .todo-text {
+  text-decoration: line-through;
+  color: #aaa;
+}
+
+/* ===== 수정 인풋 (인라인 편집) ===== */
+.edit-input {
+  flex: 1;
+  padding: 4px 8px;
+  border: 1.5px solid #672be0;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  outline: none;
+  background: #faf7ff;
+}
+
+/* ===== 항목별 버튼 그룹 — 평소엔 숨김, hover 시 표시 ===== */
+.item-buttons {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.todo-item:hover .item-buttons {
+  opacity: 1;
+}
+
+.btn-complete,
+.btn-edit,
+.btn-delete {
+  padding: 5px 10px;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+
+.btn-complete {
+  background: #ede8fb;
+  color: #672be0;
+}
+
+.btn-complete:hover {
+  opacity: 0.75;
+}
+
+.todo-item.completed .btn-complete {
+  background: #e6f9ef;
+  color: #2dab60;
+}
+
+.btn-edit {
+  background: #f0f0f0;
+  color: #555;
+}
+
+.btn-edit:hover {
+  opacity: 0.75;
+}
+
+.btn-delete {
+  background: #fdeaea;
+  color: #e03b3b;
+}
+
+.btn-delete:hover {
+  opacity: 0.75;
+}
+
+/* ===== 빈 상태 ===== */
+.empty-state {
+  text-align: center;
+  padding: 48px 0 32px;
+  color: #ccc;
+  font-size: 0.9rem;
+  line-height: 1.8;
+  user-select: none;
+}
+
+.empty-state-icon {
+  font-size: 2rem;
+  display: block;
+  margin-bottom: 8px;
+}

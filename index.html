@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Todo</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="container">
+    <h1 class="app-title">Todo</h1>
+
+    <!-- 주간 뷰 -->
+    <div class="week-nav">
+      <div class="week-header">
+        <button id="prev-week-btn" class="week-nav-btn">&#8249;</button>
+        <div class="week-header-center">
+          <span id="week-label" class="week-label"></span>
+          <button id="today-btn" class="today-btn">오늘</button>
+        </div>
+        <button id="next-week-btn" class="week-nav-btn">&#8250;</button>
+      </div>
+      <div id="week-days" class="week-days"></div>
+    </div>
+
+    <!-- 선택된 날짜 표시 -->
+    <p id="selected-date-label" class="selected-date-label"></p>
+
+    <!-- 입력 영역 -->
+    <div class="input-area">
+      <input
+        type="text"
+        id="todo-input"
+        class="todo-input"
+        placeholder="할 일을 입력하세요"
+        maxlength="100"
+      />
+      <button id="add-btn" class="add-btn">추가</button>
+    </div>
+
+    <!-- 빈 입력 안내 메시지 -->
+    <p id="error-message" class="error-message hidden">할 일을 입력해 주세요.</p>
+
+    <!-- 상태별 필터 탭 -->
+    <div class="filter-tabs">
+      <button class="filter-tab active" data-filter="all">전체</button>
+      <button class="filter-tab" data-filter="active">진행 중</button>
+      <button class="filter-tab" data-filter="completed">완료</button>
+    </div>
+
+    <!-- Todo 목록 -->
+    <ul id="todo-list" class="todo-list"></ul>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
